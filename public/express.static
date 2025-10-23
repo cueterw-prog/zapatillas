@@ -1,0 +1,48 @@
+const express = require("express");
+const cors = require("cors");
+const path = require("path");
+const pool = require("./db");
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// 🟢 Servir los archivos del frontend
+app.use(express.static(path.join(__dirname, "../frontend")));
+
+// ✅ Ruta para registrar una venta
+app.post("/ventas", async (req, res) => {
+  try {
+    const { idFactura, cliente, producto, cantidad, metodoPago, total, fecha } = req.body;
+
+    const [result] = await pool.query(
+      "INSERT INTO ventas (id_factura, cliente, producto, cantidad, metodo_pago, total, fecha) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      [idFactura, cliente, producto, cantidad, metodoPago, total, fecha]
+    );
+
+    res.json({ message: "✅ Venta registrada con éxito", id: result.insertId });
+  } catch (error) {
+    console.error("Error al registrar la venta:", error);
+    res.status(500).json({ error: "❌ Error al registrar la venta" });
+  }
+});
+
+// 🟢 Ruta para obtener todas las ventas
+app.get("/ventas", async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM ventas");
+    res.json(rows);
+  } catch (error) {
+    res.status(500).json({ error: "❌ Error al obtener las ventas" });
+  }
+});
+
+// 🟢 Ruta para servir el index si se accede directamente
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/tienda.html"));
+});
+
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`✅ Servidor ejecutándose en http://localhost:${PORT}`);
+});

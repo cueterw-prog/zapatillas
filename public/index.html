@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Tienda de Zapatillas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <form id="login-form">
+        <h2>Iniciar sesión</h2>
+        <input name="username" placeholder="Usuario" required />
+        <input name="password" type="password" placeholder="Contraseña" required />
+        <button type="submit">Entrar</button>
+        <p id="login-msg" class="msg"></p>
+        <p class="small">¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <h2>Crear cuenta</h2>
+        <input name="username" placeholder="Usuario" required />
+        <input name="password" type="password" placeholder="Contraseña" required />
+        <button type="submit">Registrarse</button>
+        <p id="register-msg" class="msg"></p>
+        <p class="small">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

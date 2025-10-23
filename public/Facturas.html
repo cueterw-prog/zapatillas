@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factura</title>
+  <link rel="stylesheet" href="factura.css" />
+</head>
+<body>
+  <div class="factura">
+    <h1>🧾 Factura de Compra</h1>
+
+    <div class="detalle">
+      <p><strong>ID Factura:</strong> <span id="idFactura"></span></p>
+      <p><strong>Cliente:</strong> <span id="cliente"></span></p>
+      <p><strong>Producto:</strong> <span id="producto"></span></p>
+      <p><strong>Cantidad:</strong> <span id="cantidad"></span></p>
+      <p><strong>Método de Pago:</strong> <span id="metodoPago"></span></p>
+      <p><strong>Total:</strong> <span id="total"></span></p>
+      <p><strong>Fecha:</strong> <span id="fecha"></span></p>
+    </div>
+
+    <div class="acciones">
+      <button id="confirmar">Confirmar compra</button>
+      <button id="volver">Volver a la tienda</button>
+    </div>
+  </div>
+
+  <script>
+    // Recuperar factura desde localStorage
+    const factura = JSON.parse(localStorage.getItem("facturaActual"));
+
+    // Si hay datos, mostrarlos en pantalla
+    if (factura) {
+      document.getElementById("idFactura").textContent = factura.idFactura || generarIdFactura();
+      document.getElementById("cliente").textContent = factura.cliente || "";
+      document.getElementById("producto").textContent = factura.nombreProducto || "";
+      document.getElementById("cantidad").textContent = factura.cantidad || 1;
+      document.getElementById("metodoPago").textContent = factura.metodoPago || "No especificado";
+      document.getElementById("total").textContent = "$" + (factura.total?.toLocaleString() || "0");
+      document.getElementById("fecha").textContent = factura.fecha
+        ? new Date(factura.fecha).toLocaleString()
+        : new Date().toLocaleString();
+    } else {
+      alert("No hay datos de factura disponibles. Regresando a la tienda...");
+      window.location.href = "tienda.html";
+    }
+
+    // Función para generar un ID de factura único
+    function generarIdFactura() {
+      return "FAC-" + Math.floor(Math.random() * 1000000);
+    }
+
+    // Guardar la factura en el historial de ventas
+    document.getElementById("confirmar").addEventListener("click", () => {
+      let historial = JSON.parse(localStorage.getItem("historialVentas")) || [];
+      historial.push(factura);
+      localStorage.setItem("historialVentas", JSON.stringify(historial));
+
+      alert("✅ Compra registrada exitosamente.");
+      localStorage.removeItem("facturaActual");
+      window.location.href = "tienda.html";
+    });
+
+    // Botón para volver
+    document.getElementById("volver").addEventListener("click", () => {
+      window.location.href = "tienda.html";
+    });
+  </script>
+</body>
+</html>
